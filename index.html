@@ -1,150 +1,323 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-  <title>Tayyab Wasim's Profile</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <script>
-    window.onbeforeunload = function () {
-        window.scrollTo(0, 0);
-      }
-  </script>
+  <title>Tayyab Wasim · Technical Solutions Engineer</title>
+  <meta name="description" content="Tayyab Wasim, Technical Solutions Engineer with 10 years at Epic Systems, deploying Generative AI and machine-learning features in healthcare, and building web and iOS apps.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tayyab Wasim · Technical Solutions Engineer">
+  <meta property="og:description" content="Applied AI in healthcare: 10 years deploying enterprise clinical software at Epic, plus full-stack web and iOS development.">
+  <meta property="og:image" content="https://affanwasim.github.io/images/Profile.jpg">
+  <meta property="og:url" content="https://affanwasim.github.io/">
+  <link rel="icon" href="images/Profile.jpg">
   <style>
-    body,
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-      font-family: "Montserrat", sans-serif;
+    :root {
+      --bg: #0f1216;
+      --surface: #171b21;
+      --border: #262c35;
+      --text: #e6e9ee;
+      --muted: #a3acb9;
+      --accent: #6fb7a0;
+      --accent-strong: #8fd3bd;
+      --radius: 12px;
+      --max: 960px;
     }
 
-    .w3-row-padding img {
-      margin-bottom: 12px
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
     }
 
-    /* Set the width of the sidebar to 120px */
-    .w3-sidebar {
-      width: 120px;
-      background: #222;
+    a { color: var(--accent-strong); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(15, 18, 22, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+    .nav .brand { color: var(--text); font-weight: 700; white-space: nowrap; }
+    .nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; overflow-x: auto; }
+    .nav ul a { color: var(--muted); font-size: 15px; white-space: nowrap; }
+    .nav ul a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    .hero { padding: 72px 0 56px; }
+    .hero .wrap { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+    .eyebrow { color: var(--accent); font-weight: 600; letter-spacing: 0.04em; margin: 0 0 8px; }
+    .hero h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.1; margin: 0 0 16px; }
+    .hero .pitch { color: var(--muted); font-size: 19px; max-width: 34em; margin: 0 0 28px; }
+    .hero img {
+      width: 220px; height: 220px; object-fit: cover; border-radius: 50%;
+      border: 3px solid var(--border);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 15px;
+      border: 1px solid var(--border); color: var(--text); background: var(--surface);
+    }
+    .btn:hover { text-decoration: none; border-color: var(--accent); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #0b1310; }
+    .btn.primary:hover { background: var(--accent-strong); }
+    .btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+    /* Sections */
+    section { padding: 48px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 28px; margin: 0 0 24px; }
+    h3 { font-size: 19px; margin: 0; }
+    p { margin: 0 0 14px; }
+    .muted { color: var(--muted); }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
     }
 
-    /* Add a left margin to the "page content" that matches the width of the sidebar (120px) */
-    #main {
-      margin-left: 120px
+    /* Experience */
+    .job-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 4px; }
+    .job-meta { color: var(--muted); font-size: 15px; }
+    .company { color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+    .card ul { margin: 0; padding-left: 20px; }
+    .card li { margin-bottom: 8px; }
+    .card li:last-child { margin-bottom: 0; }
+    .card .tags { padding-left: 0; }
+
+    /* Projects */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid .card { display: flex; flex-direction: column; }
+    .grid .card h3 { margin-bottom: 4px; }
+    .grid .card .job-meta { margin-bottom: 10px; }
+    .grid .card p { flex: 1; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+    .tags li {
+      font-size: 13px; padding: 3px 10px; border-radius: 999px;
+      background: rgba(111, 183, 160, 0.12); color: var(--accent-strong);
+      border: 1px solid rgba(111, 183, 160, 0.25); margin: 0;
     }
 
-    /* Remove margins from "page content" on small screens */
-    @media only screen and (max-width: 600px) {
-      #main {
-        margin-left: 0
-      }
+    /* Skills */
+    .skills { display: grid; grid-template-columns: 160px 1fr; gap: 16px 24px; align-items: start; }
+    .skills dt { font-weight: 600; color: var(--muted); padding-top: 3px; }
+    .skills dd { margin: 0; }
+
+    /* Credentials */
+    .creds { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .creds h3 { font-size: 17px; color: var(--muted); font-weight: 600; margin-bottom: 12px; }
+    .creds ul { list-style: none; padding: 0; }
+    .creds li { margin-bottom: 14px; }
+    .creds strong { display: block; }
+
+    /* Contact */
+    .contact-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+
+    footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--border); }
+
+    @media (max-width: 700px) {
+      body { font-size: 16px; }
+      .nav .brand { display: none; }
+      .nav ul { gap: 18px; }
+      .hero { padding: 40px 0 32px; }
+      .hero .wrap { grid-template-columns: 1fr; gap: 24px; }
+      .hero img { width: 140px; height: 140px; order: -1; }
+      .grid, .creds { grid-template-columns: 1fr; }
+      .skills { grid-template-columns: 1fr; gap: 6px; }
+      .skills dd { margin-bottom: 14px; }
     }
   </style>
 </head>
 
-<body class="w3-black">
+<body>
 
-  <!-- Icon Bar (Sidebar - hidden on small screens) -->
-  <nav class="w3-sidebar w3-bar-block w3-small w3-hide-small w3-center">
-    <!-- Avatar image in top left corner -->
-    <img src="images/Profile.jpg" style="width:100%">
-    <a href="#" class="w3-bar-item w3-button w3-padding-large w3-black">
-      <i class="fa fa-home w3-xxlarge"></i>
-      <p>HOME</p>
-    </a>
-    <a href="#about" class="w3-bar-item w3-button w3-padding-large w3-hover-black">
-      <i class="fa fa-user w3-xxlarge"></i>
-      <p>ABOUT</p>
-    </a>
-    <a href="#contact" class="w3-bar-item w3-button w3-padding-large w3-hover-black">
-      <i class="fa fa-envelope w3-xxlarge"></i>
-      <p>CONTACT</p>
-    </a>
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a class="brand" href="#top">Tayyab Wasim</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
   </nav>
 
-  <!-- Navbar on small screens (Hidden on medium and large screens) -->
-  <div class="w3-top w3-hide-large w3-hide-medium" id="myNavbar">
-    <div class="w3-bar w3-black w3-opacity w3-hover-opacity-off w3-center w3-small">
-      <a href="#" class="w3-bar-item w3-button" style="width:33% !important">HOME</a>
-      <a href="#about" class="w3-bar-item w3-button" style="width:33% !important">ABOUT</a>
-      <a href="#contact" class="w3-bar-item w3-button" style="width:34% !important">CONTACT</a>
-    </div>
-  </div>
-
-  <!-- Page Content -->
-  <div class="w3-padding" id="main">
-    <!-- Header/Home -->
-    <header class="w3-content w3-justify" id="home" style="height:fit-content; text-align: left;">
-      <!-- Navbar on small screens (Hidden on medium and large screens) -->
-      <div class="w3-bar w3-padding-16">
-        <ng-container class="w3-bar-item" style="width:67% !important; padding:0px;">
+  <main id="top">
+    <header class="hero">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Technical Solutions Engineer · Applied AI in Healthcare</p>
           <h1>Tayyab Wasim</h1>
-          <h3>Solutions Engineer</h3>
-        </ng-container>
-        <!-- <ng-container class="w3-bar-item" style="width:33% !important"><h3>Solutions Engineer</h3></ng-container> -->
-        <ng-container class="w3-bar-item w3-center" style="width:33% !important; padding:0px;">
-          <img src="images/Profile.jpg" alt="Profile Picture of Tayyab Wasim" class="w3-image w3-right" width="50%">
-        </ng-container>
+          <p class="pitch">I help healthcare organizations put Generative AI and machine-learning features into
+            production, and I build web and iOS apps on my own time.</p>
+          <div class="actions">
+            <a class="btn primary" href="#contact">Get in touch</a>
+            <a class="btn" href="https://www.linkedin.com/in/twasim/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+              LinkedIn
+            </a>
+            <a class="btn" href="https://jsfun.w3spaces.com/" target="_blank" rel="noopener">Project showcase</a>
+          </div>
+        </div>
+        <img src="images/Profile.jpg" alt="Portrait of Tayyab Wasim">
       </div>
     </header>
 
-    <!-- About Section -->
-    <div class="w3-content w3-justify w3-text-light-grey w3-padding-16 w3-large" id="about">
-      <h2 class="w3-text-light-grey">About</h2>
-            <p>Highly motivated and results-oriented software developer skilled in building scalable web and mobile applications. Proven ability to design, develop, implement, and troubleshoot complex software solutions. </p>
-            <p>Experienced in partnering with healthcare organizations to optimize electronic health record (EHR) systems and deliver innovative, data-driven solutions across industries. Passionate about leveraging technical expertise to create positive real-world impact.</p>
-            <p>I have 3+years of experience leveraging Service Oriented Architecture (SOA) to produce and deploy modular, scalable web applications via Angular and iOS applications using Swift, SwiftUI, HTTP requests, and ReST APIs that use the JSON format.</p>
-            <hr style="width:200px" class="w3-opacity">
-      <a href="https://jsfun.w3spaces.com/" alt="Link to my development showcase">See my development showcase</a>
-  
-      <!-- <h3 class="w3-padding-16 w3-text-light-grey">My Skills</h3>
-      <p class="w3-wide">Problem Solving</p>
-      <div class="w3-white">
-        <div class="w3-dark-grey" style="height:28px;width:95%"></div>
+    <section id="about">
+      <div class="wrap">
+        <h2>About</h2>
+        <p>I'm a Technical Solutions Engineer with 10 years at Epic Systems. I work with hospital IT teams, physician
+          informaticists and operational leaders to configure, roll out and grow the EpicCare Inpatient EHR, most
+          recently Generative AI features and machine-learning models that predict rapid patient deterioration.</p>
+        <p>Outside of work I build full-stack web apps (Angular, React, TypeScript, Firebase) and iOS apps (Swift,
+          SwiftUI). I enjoy the space between deep technical work and the people who rely on it: turning complex
+          problems into clear plans and getting new technology to real-world impact.</p>
       </div>
-      <p class="w3-wide">Troubleshooting</p>
-      <div class="w3-white">
-        <div class="w3-dark-grey" style="height:28px;width:95%"></div>
-      </div>
-      <p class="w3-wide">Software Development</p>
-      <div class="w3-white">
-        <div class="w3-blue" style="height:28px;width:90%"></div>
-      </div>
-      <p class="w3-wide">Project Management</p>
-      <div class="w3-white">
-        <div class="w3-dark-grey" style="height:28px;width:90%"></div>
-      </div>
-      <p class="w3-wide">Collaboration</p>
-      <div class="w3-white">
-        <div class="w3-dark-grey" style="height:28px;width:95%"></div>
-      </div> -->
-      <!-- <h3 class="w3-padding-16 w3-text-light-grey">Resume</h3> -->
-      <!-- <iframe title="Resume" src="TayyabResume2023.pdf#toolbar=0" width="100%" height="500px"
-        style="border:none;"></iframe> -->
-    </div>
-    <!-- Contact Information -->
-    <div class="w3-padding-16 w3-content w3-text-grey" id="contact">
-      <h2 class="w3-text-light-grey">Contact Me</h2>
-      <hr style="width:200px" class="w3-opacity">
+    </section>
 
-      <div class="w3-section">
-        <!-- <p><i class="fa fa-phone fa-fw w3-text-white w3-xxlarge w3-margin-right"></i> Phone: +00 151515</p> -->
-        <p><i class="fa fa-linkedin fa-fw w3-text-white w3-xxlarge w3-margin-right"> </i> <a
-            href="https://www.linkedin.com/in/twasim/" target="_blank">LinkedIn Profile</a></p>
-        <p><i class="fa fa-envelope fa-fw w3-text-white w3-xxlarge w3-margin-right"> </i> <a
-            href="mailto:twasim770@gmail.com">Email: twasim770@gmail.com</a></p>
-      </div><br>
-      <!-- End Contact Section -->
-    </div>
+    <section id="experience">
+      <div class="wrap">
+        <h2>Experience</h2>
+        <article class="card">
+          <div class="job-head">
+            <h3>Technical Solutions Engineer, EpicCare Inpatient Orders</h3>
+            <span class="job-meta">08/2016 – present · Verona, WI</span>
+          </div>
+          <div class="company">Epic Systems</div>
+          <ul>
+            <li>Lead healthcare customers through configuring and adopting Generative AI features and
+              machine-learning models that predict patient deterioration, from setup through go-live.</li>
+            <li>Guide health systems through rollouts of EpicCare Inpatient to additional hospitals in multiple states,
+              working with IT teams, physician informaticists, directors and operational leaders.</li>
+            <li>Steer customers through complex integrations with new modules and through changing regulatory requirements.</li>
+            <li>Led development of programmatic searches that measure and drive feature adoption across the entire Epic
+              community.</li>
+            <li>Design and build new application features, and set up reporting on patient and user data based on a
+              deep understanding of the underlying data structures.</li>
+            <li>Coordinate fixes for escalated technical issues, and mentor colleagues by breaking down complex problems
+              and connecting them to the bigger picture.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
 
-    <!-- END PAGE CONTENT -->
-  </div>
+    <section id="projects">
+      <div class="wrap">
+        <h2>Projects</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>iOS Application Development</h3>
+            <div class="job-meta">01/2025 – present</div>
+            <p>Prototype iOS apps that call REST/JSON APIs over HTTP and keep data on the device with SwiftData.</p>
+            <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>SwiftData</li><li>REST</li></ul>
+          </article>
+          <article class="card">
+            <h3>Scalable Cloud Web Application</h3>
+            <div class="job-meta">05/2023 – 04/2024</div>
+            <p>Designed, built and deployed a cloud web app with user authentication, REST APIs, a NoSQL database and
+              cloud file storage.</p>
+            <ul class="tags"><li>Firebase Auth</li><li>Firestore</li><li>Cloud Storage</li><li>REST</li></ul>
+          </article>
+          <article class="card">
+            <h3>Web Apps with Public APIs</h3>
+            <div class="job-meta">05/2023 – 05/2024</div>
+            <p>Several web apps that pull data from public web APIs and present it.
+              <a href="https://jsfun.w3spaces.com/" target="_blank" rel="noopener">See the showcase →</a></p>
+            <ul class="tags"><li>TypeScript</li><li>Angular</li><li>React</li><li>JavaScript</li></ul>
+          </article>
+          <article class="card">
+            <h3>This Website</h3>
+            <div class="job-meta">05/2024 – present</div>
+            <p>A single-page portfolio, hand-written in HTML and CSS with no frameworks, hosted on GitHub Pages.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>GitHub Pages</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <h2>Skills</h2>
+        <dl class="skills">
+          <dt>AI &amp; Data</dt>
+          <dd><ul class="tags"><li>Generative AI configuration</li><li>Clinical ML models</li><li>SQL</li><li>Python</li></ul></dd>
+          <dt>Languages</dt>
+          <dd><ul class="tags"><li>Java</li><li>Swift</li><li>C#</li><li>TypeScript</li><li>JavaScript</li></ul></dd>
+          <dt>Web</dt>
+          <dd><ul class="tags"><li>Angular</li><li>React</li><li>HTML</li><li>CSS</li><li>REST / JSON APIs</li></ul></dd>
+          <dt>Cloud</dt>
+          <dd><ul class="tags"><li>Firebase</li><li>Google Cloud</li><li>Vercel</li></ul></dd>
+          <dt>Tools &amp; Domain</dt>
+          <dd><ul class="tags"><li>Git</li><li>Epic EHR configuration &amp; reporting</li></ul></dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="credentials">
+      <div class="wrap">
+        <h2>Certifications &amp; Education</h2>
+        <div class="creds">
+          <div class="card">
+            <h3>Certifications</h3>
+            <ul>
+              <li><strong>Oracle Certified Associate, Java SE 8 Programmer</strong>
+                <span class="muted">Oracle · 2019 ·</span>
+                <a href="https://www.credly.com/badges/6d1a31dc-9fdc-4c7d-a325-9949e8fa5d84" target="_blank" rel="noopener">Verify</a></li>
+              <li><strong>Certified Angular Developer</strong>
+                <span class="muted">certificates.dev · Vue School · 2024</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Education</h3>
+            <ul>
+              <li><strong>Computer Sciences for Professionals, Capstone Certificate</strong>
+                <span class="muted">University of Wisconsin–Madison · 2017 – 2019</span></li>
+              <li><strong>B.S., Biomedical Engineering and Electrical &amp; Computer Engineering</strong>
+                <span class="muted">Duke University · 2012 – 2016</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p class="muted">Open to Solutions Engineering and applied-AI roles. The best way to reach me is email or LinkedIn.</p>
+        <div class="contact-links">
+          <a class="btn primary" href="mailto:twasim770@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 5-8-5V6l8 5 8-5v2.24z"/></svg>
+            twasim770@gmail.com
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/twasim/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Tayyab Wasim</div>
+  </footer>
 
 </body>
 
