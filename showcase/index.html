@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Development Showcase · Tayyab Wasim</title>
+  <meta name="description" content="Tayyab Wasim's web development showcase: small JavaScript apps built on public web APIs.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Web Development Showcase · Tayyab Wasim">
+  <meta property="og:description" content="Small JavaScript apps built on public web APIs.">
+  <meta property="og:image" content="https://tayyabwasim.com/images/headshot.jpg">
+  <meta property="og:url" content="https://tayyabwasim.com/showcase/">
+  <link rel="canonical" href="https://tayyabwasim.com/showcase/">
+  <link rel="icon" href="../images/headshot.jpg">
+  <style>
+    :root {
+      --bg: #0f1216;
+      --surface: #171b21;
+      --border: #262c35;
+      --text: #e6e9ee;
+      --muted: #a3acb9;
+      --accent: #6fb7a0;
+      --accent-strong: #8fd3bd;
+      --radius: 12px;
+      --max: 960px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent-strong); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(15, 18, 22, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+    .nav .brand { color: var(--text); font-weight: 700; white-space: nowrap; }
+    .nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; overflow-x: auto; }
+    .nav ul a { color: var(--muted); font-size: 15px; white-space: nowrap; }
+    .nav ul a:hover { color: var(--text); text-decoration: none; }
+
+    /* Intro */
+    .intro { padding: 56px 0 48px; }
+    .intro .wrap { display: grid; grid-template-columns: 1fr 240px; gap: 48px; align-items: start; }
+    .intro h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.15; margin: 0 0 20px; }
+    .intro p { color: var(--muted); }
+    .intro img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 15px;
+      border: 1px solid var(--border); color: var(--text); background: var(--surface);
+    }
+    .btn:hover { text-decoration: none; border-color: var(--accent); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #0b1310; }
+    .btn.primary:hover { background: var(--accent-strong); }
+    .btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+    /* Sections */
+    section { padding: 48px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 28px; margin: 0 0 24px; }
+    h3 { font-size: 19px; margin: 0; }
+    p { margin: 0 0 14px; }
+    .muted { color: var(--muted); }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+    .tags li {
+      font-size: 13px; padding: 3px 10px; border-radius: 999px;
+      background: rgba(111, 183, 160, 0.12); color: var(--accent-strong);
+      border: 1px solid rgba(111, 183, 160, 0.25); margin: 0;
+    }
+
+
+    /* Apps */
+    .app { margin-top: 20px; }
+    .app-head { margin-bottom: 20px; }
+    .app-head h3 { margin-bottom: 4px; }
+    .app-head p { margin: 0; color: var(--muted); }
+    .btn { font-family: inherit; cursor: pointer; }
+    .btn:disabled { opacity: 0.55; cursor: progress; }
+    .status { color: var(--muted); min-height: 1.6em; margin: 14px 0; }
+
+    .artwork { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; min-height: 320px; }
+    .artwork img { display: block; max-width: 100%; max-height: 320px; margin: 0 auto; border-radius: 8px; }
+    .artwork-title { font-size: 20px; font-weight: 600; margin: 0; }
+
+    .search { display: flex; flex-wrap: wrap; gap: 12px; }
+    .search input {
+      flex: 1 1 260px; min-width: 0; padding: 10px 16px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit;
+    }
+    .search input:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 1px; }
+    .results {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px;
+      list-style: none; margin: 0; padding: 0; max-height: 560px; overflow-y: auto;
+    }
+    .results li { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px; font-size: 14px; margin: 0; overflow-wrap: anywhere; }
+    .results img, .no-image { width: 100%; height: 180px; border-radius: 6px; margin-bottom: 10px; }
+    .results img { display: block; object-fit: cover; object-position: top; }
+    .no-image { display: grid; place-items: center; background: var(--surface); color: var(--muted); }
+    .results a { font-size: 16px; font-weight: 600; }
+    .results div { color: var(--muted); }
+
+    footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--border); }
+
+    @media (max-width: 700px) {
+      body { font-size: 16px; }
+      .intro { padding: 36px 0 32px; }
+      .intro .wrap, .artwork { grid-template-columns: 1fr; gap: 24px; }
+      .intro img { max-width: 200px; order: -1; }
+      .card { padding: 18px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a class="brand" href="../">← Tayyab Wasim</a>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#toolbelt">Toolbelt</a></li>
+        <li><a href="#skills">Skills</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <header class="intro">
+      <div class="wrap">
+        <div>
+          <h1>Web Development Showcase</h1>
+          <p>Two small web apps I built in plain JavaScript, each using a free public API. One pulls up random artwork
+            from the Metropolitan Museum of Art, and the other searches Harry Potter characters by name. Both run live
+            on this page, so give them a try.</p>
+          <a class="btn" href="https://www.linkedin.com/in/twasim/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <img src="../images/Profile.jpg" alt="Portrait of Tayyab Wasim">
+      </div>
+    </header>
+
+    <section id="projects">
+      <div class="wrap">
+        <h2>Web Projects</h2>
+
+        <article class="card app">
+          <div class="app-head">
+            <h3>Display Random Artwork from the Met Using an API</h3>
+            <p>Small JavaScript web application that uses
+              <a href="https://metmuseum.github.io/" target="_blank" rel="noopener">The Metropolitan Museum of Art Collection API</a>.
+              <a href="https://jsfiddle.net/affanwasim/nudjh73c/140/" target="_blank" rel="noopener">Original on JSFiddle</a></p>
+          </div>
+          <button type="button" class="btn primary" id="met-button">Get a random item from the collection</button>
+          <p class="status" id="met-status" role="status"></p>
+          <div class="artwork" id="met-artwork"></div>
+        </article>
+
+        <article class="card app">
+          <div class="app-head">
+            <h3>Harry Potter Characters API Search App</h3>
+            <p>Small JavaScript web application that uses
+              <a href="https://docs.potterdb.com/apis/rest" target="_blank" rel="noopener">REST API - Potter DB</a>.
+              <a href="https://jsfiddle.net/affanwasim/smtxd7qj/75/" target="_blank" rel="noopener">Original on JSFiddle</a></p>
+          </div>
+          <form class="search" id="potter-form">
+            <input type="search" id="potter-input" placeholder="Search characters by name" aria-label="Search Harry Potter characters by name" required>
+            <button type="submit" class="btn primary">Search</button>
+            <button type="reset" class="btn">Clear</button>
+          </form>
+          <p class="status" id="potter-status" role="status"></p>
+          <ul class="results" id="potter-results"></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="toolbelt">
+      <div class="wrap">
+        <h2>Toolbelt</h2>
+        <ul class="tags">
+          <li>Angular</li>
+          <li>iOS (Swift, SwiftUI)</li>
+          <li>TypeScript</li>
+          <li>JavaScript</li>
+          <li>Cloud Platforms (Google Cloud, Firebase, Vercel)</li>
+          <li>Java</li>
+          <li>M</li>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>SQL</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <h2>Skills</h2>
+        <ul class="tags">
+          <li>Full Stack Development</li>
+          <li>Integration with RESTful web APIs</li>
+          <li>iOS Development</li>
+          <li>Designing and Building Scalable Web Applications</li>
+          <li>Writing M Code to Report on Large, Nonrelational Databases</li>
+          <li>Writing SQL queries to Report on Large, Relational Databases</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Tayyab Wasim</div>
+  </footer>
+
+  <script src="met.js"></script>
+  <script src="potter.js"></script>
+</body>
+
+</html>
